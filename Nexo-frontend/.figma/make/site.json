@@ -1,0 +1,10 @@
+{
+  "description": "Helps developers discover real-world problems and project opportunities, connect with relevant teammates, and build solutions while contributors share challenges for collaboration.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
