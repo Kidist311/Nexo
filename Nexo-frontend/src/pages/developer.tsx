@@ -46,31 +46,27 @@ export function DeveloperDashboard() {
   const firstName = (user?.fullName || "Developer").split(" ")[0];
   const stats = [
     {
-      label: "Saved Problems",
+      label: "Saved problems",
       value: saved.filter((id) => id < 10).length,
       icon: "bookmark",
-      color: "bg-teal-50 text-teal-700",
       target: "/developer/saved",
     },
     {
-      label: "Projects Created",
+      label: "Projects created",
       value: ownProjects.length,
       icon: "folder",
-      color: "bg-indigo-50 text-indigo-700",
       target: "/developer/projects",
     },
     {
-      label: "Teams Joined",
+      label: "Teams joined",
       value: 0,
       icon: "users",
-      color: "bg-amber-50 text-amber-800",
       target: "/developer/teams",
     },
     {
-      label: "Pending Requests",
+      label: "Pending requests",
       value: requests.length,
       icon: "clock",
-      color: "bg-rose-50 text-rose-700",
       target: "/developer/teams",
     },
   ];
@@ -82,10 +78,10 @@ export function DeveloperDashboard() {
   });
 
   return (
-    <>
+    <div className="space-y-8">
       <Heading
-        title={`Welcome back, ${firstName}!`}
-        subtitle="Discover opportunities that match your skills and interests."
+        title={`Welcome back, ${firstName}`}
+        subtitle="A calm overview of challenges, projects, and people matched to your work."
         action={
           <button className={primary} onClick={() => go("/developer/submit-problem")}>
             <Icon name="plus" className="h-4 w-4" />
@@ -93,116 +89,97 @@ export function DeveloperDashboard() {
           </button>
         }
       />
-      <div className="relative mb-7 flex min-h-[191px] items-center overflow-hidden rounded-2xl bg-[#142f3d] px-6 py-7 text-white lg:px-8">
-        <div className="relative z-10 max-w-[480px]">
-          <span className="mb-3 inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#a8ded6]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#65c7b7]" />
-            PURPOSE MEETS POSSIBILITY
-          </span>
-          <h2 className="text-2xl font-semibold tracking-[-.6px] lg:text-[28px]">
-            Your next big idea starts with a real problem.
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-300">
-            Explore challenges that matter. Build something that makes a difference.
-          </p>
-          <button
-            className={`${btn} mt-4 bg-[#b9e7d8] text-[#153f3c]`}
-            onClick={() => go("/developer/problems")}
-          >
-            Discover problems
-            <Icon name="arrow" className="h-4 w-4" />
-          </button>
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute -right-12 top-[-15px] hidden h-72 w-[400px] sm:block"
-        >
-          <div className="absolute left-14 top-0 h-64 w-64 rounded-full border border-[#36525b]" />
-          <div className="absolute left-24 top-10 h-44 w-44 rounded-full border border-[#36525b]" />
-          <div className="absolute left-40 top-24 rounded-2xl border border-[#678b85] bg-[#335b59] p-5 text-[#c8eee0] shadow-xl">
-            <Icon name="bulb" className="h-12 w-12" />
-          </div>
-          <span className="absolute left-8 top-12 rotate-[-12deg] rounded-xl border border-[#567473] bg-[#234752] p-4 text-[#b3dbd3]">
-            <Icon name="users" className="h-7 w-7" />
-          </span>
-          <span className="absolute right-12 top-40 rotate-12 rounded-xl border border-[#567473] bg-[#234752] p-4 text-[#b3dbd3]">
-            <Icon name="folder" className="h-7 w-7" />
-          </span>
-          <span className="absolute right-24 top-9 text-[#b7d9a1]">✧</span>
-        </div>
-      </div>
-      <div className="mb-7 grid grid-cols-2 gap-4 xl:grid-cols-4">
+
+      {/* Unified hairline stat bar */}
+      <div className="grid grid-cols-2 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-[#e5eaee] bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
         {stats.map((stat) => (
           <button
             key={stat.label}
             type="button"
             onClick={() => go(stat.target)}
-            className="flex items-center gap-4 rounded-xl border border-[#e3e8eb] bg-white p-4 text-left lg:p-5 cursor-pointer"
+            className="group flex items-center justify-between px-5 py-4 text-left transition hover:bg-[#f7faf9] cursor-pointer"
           >
-            <span className={`rounded-xl p-3 ${stat.color}`}>
-              <Icon name={stat.icon} />
-            </span>
-            <span>
-              <span className="text-2xl font-semibold">{stat.value}</span>
-              <span className="mt-1 block text-xs text-slate-600">{stat.label}</span>
+            <div>
+              <span className="block text-xs font-medium text-slate-500">{stat.label}</span>
+              <span className="mt-1.5 block text-2xl font-semibold tracking-tight text-[#142f3d] tabular-nums">
+                {stat.value}
+              </span>
+            </div>
+            <span className="rounded-lg p-2 text-slate-400 transition group-hover:bg-teal-50 group-hover:text-teal-700">
+              <Icon name={stat.icon} className="h-4 w-4" />
             </span>
           </button>
         ))}
       </div>
-      <div className="grid min-w-0 gap-7 xl:grid-cols-[minmax(0,1fr)_290px]">
-        <div className="min-w-0">
+
+      {/* Serene spotlight banner */}
+      <section className="relative overflow-hidden rounded-2xl bg-[#142f3d] px-7 py-7 text-white sm:px-9">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#238b8d]/25 blur-2xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-24 h-56 w-56 rounded-full border border-white/10"
+        />
+        <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-lg">
+            <span className="text-[11px] font-medium uppercase tracking-[1.6px] text-[#9ad9cf]">
+              Focus · Purpose meets craft
+            </span>
+            <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+              Your next meaningful build starts with a real problem.
+            </h2>
+            <p className="mt-1.5 text-sm leading-6 text-slate-300">
+              Explore curated challenges and team up with people building practical solutions.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <button
+              type="button"
+              className={`${btn} bg-[#b9e7d8] text-[#142f3d]`}
+              onClick={() => go("/developer/problems")}
+            >
+              Discover problems
+              <Icon name="arrow" className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Subtle topic pills */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-xs font-medium text-slate-500">Topics</span>
+        {categories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            onClick={() => go(`/developer/problems?category=${encodeURIComponent(category)}`)}
+            className="rounded-full border border-[#e3e8eb] bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition hover:border-teal-400 hover:text-teal-800 cursor-pointer"
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      {/* Main content + calm sidebar */}
+      <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="min-w-0 space-y-8">
           <Section
-            title="Recommended for you"
-            label="Explore problems"
+            title="Picked for you"
+            label="All problems"
             onViewAll={() => go("/developer/problems")}
           >
-            <p className="-mt-2 mb-4 text-sm text-slate-600">
-              Real-world challenges, picked for your interests.
-            </p>
             <div className="grid gap-4 md:grid-cols-2">
               {problems.slice(0, 2).map((item) => (
                 <ItemCard key={item.id} {...cardProps(item)} />
               ))}
             </div>
           </Section>
-          <Section title="Explore by category" onViewAll={() => go("/developer/problems")}>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              {categories.map((category, index) => (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => go(`/developer/problems?category=${encodeURIComponent(category)}`)}
-                  className="flex min-h-[86px] flex-col items-center justify-center gap-2 rounded-xl border border-[#e3e8eb] bg-white px-2 text-center text-xs font-medium hover:border-teal-400 cursor-pointer"
-                >
-                  <Icon
-                    name={
-                      ["heart", "book", "leaf", "globe", "folder", "arrow", "users", "bulb"][index]
-                    }
-                    className={
-                      ["text-rose-700", "text-indigo-700", "text-amber-700", "text-teal-700"][
-                        index % 4
-                      ]
-                    }
-                  />
-                  {category}
-                </button>
-              ))}
-            </div>
-          </Section>
+
           <Section
-            title="Trending problems"
-            label="View all"
-            onViewAll={() => go("/developer/problems")}
-          >
-            <div className="grid gap-4 md:grid-cols-2">
-              {problems.slice(1, 4).map((item) => (
-                <ItemCard key={item.id} {...cardProps(item)} />
-              ))}
-            </div>
-          </Section>
-          <Section
-            title="Projects looking for developers"
-            label="View all"
+            title="Open projects"
+            label="All projects"
             onViewAll={() => go("/developer/projects")}
           >
             <div className="grid gap-4 md:grid-cols-2">
@@ -219,100 +196,106 @@ export function DeveloperDashboard() {
             </div>
           </Section>
         </div>
-        <div className="min-w-0">
-          <Section
-            title="Upcoming challenges"
-            label="View all"
-            onViewAll={() => go("/developer/challenges")}
-          >
-            <div className="overflow-hidden rounded-xl border border-[#e3e8eb] bg-white">
-              <div className="relative flex h-28 items-center justify-center overflow-hidden bg-[#e8eee5]">
-                <div className="absolute -right-3 -top-8 h-40 w-40 rounded-full border border-[#cad6c2]" />
-                <div className="absolute -left-5 top-10 h-32 w-32 rounded-full border border-[#cad6c2]" />
-                <Icon name="trophy" className="h-12 w-12 text-[#52735c]" />
-                <span className="absolute left-4 top-3 rounded bg-white px-2 py-1 text-xs font-medium text-teal-800">
-                  Registration open
-                </span>
-              </div>
-              <div className="p-5">
-                <p className="text-xs text-slate-600">GLOBAL INNOVATION CHALLENGE</p>
-                <h3 className="mt-2 text-lg font-semibold leading-6">
-                  Build for a better tomorrow
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Turn bold ideas into real-world impact.
-                </p>
-                <p className="my-4 flex items-center gap-2 text-xs text-slate-600">
-                  <Icon name="clock" className="h-4 w-4" />
-                  Registration closes August 30
-                </p>
-                <button
-                  className={`${secondary} w-full`}
-                  onClick={() => go("/developer/challenges/21")}
-                >
-                  Explore challenge
-                  <Icon name="arrow" className="h-4 w-4" />
-                </button>
-              </div>
+
+        <aside className="min-w-0 space-y-6">
+          <div className="rounded-2xl border border-[#e5eaee] bg-white p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="rounded-full bg-[#e8f1ed] px-2.5 py-1 text-[11px] font-medium text-teal-800">
+                Registration open
+              </span>
+              <button
+                type="button"
+                onClick={() => go("/developer/challenges")}
+                className="text-xs font-medium text-teal-800 hover:underline cursor-pointer"
+              >
+                All challenges
+              </button>
             </div>
-          </Section>
-          <Section
-            title="Potential teammates"
-            label="View all"
-            onViewAll={() => go("/developer/developers")}
-          >
-            <div className="space-y-5 rounded-xl border border-[#e3e8eb] bg-white p-5">
+            <h3 className="mt-4 text-base font-semibold text-[#142f3d]">
+              Build for a better tomorrow
+            </h3>
+            <p className="mt-1.5 text-sm leading-6 text-slate-600">
+              Global Innovation Challenge · Closes August 30
+            </p>
+            <button
+              type="button"
+              className={`${secondary} mt-4 w-full`}
+              onClick={() => go("/developer/challenges/21")}
+            >
+              Explore challenge
+              <Icon name="arrow" className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-[#e5eaee] bg-white p-5">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-[#142f3d]">Potential teammates</h3>
+              <button
+                type="button"
+                onClick={() => go("/developer/developers")}
+                className="text-xs font-medium text-teal-800 hover:underline cursor-pointer"
+              >
+                View all
+              </button>
+            </div>
+            <div className="space-y-3.5">
               {people.slice(0, 2).map((person) => (
                 <button
                   key={person.name}
                   type="button"
-                  className="flex w-full items-center gap-3 text-left cursor-pointer"
+                  className="flex w-full items-center gap-3 rounded-xl p-1.5 text-left transition hover:bg-slate-50 cursor-pointer"
                   onClick={() => go(`/developer/developers/${encodeURIComponent(person.name)}`)}
                 >
-                  <Avatar name={person.name} color={person.color} />
-                  <span>
-                    <strong className="block text-sm font-semibold">{person.name}</strong>
-                    <span className="text-xs text-slate-600">
+                  <Avatar name={person.name} color={person.color} size="h-9 w-9" />
+                  <span className="min-w-0 flex-1">
+                    <strong className="block truncate text-sm font-medium text-[#1d2935]">
+                      {person.name}
+                    </strong>
+                    <span className="block truncate text-xs text-slate-500">
                       {person.skills.slice(0, 2).join(" · ")}
                     </span>
                   </span>
-                  <Icon name="chevron" className="ml-auto h-4 w-4 text-slate-500" />
+                  <Icon name="chevron" className="h-4 w-4 text-slate-400" />
                 </button>
               ))}
-              <p className="border-t border-slate-100 pt-4 text-xs leading-5 text-slate-600">
-                <span className="font-medium text-teal-800">Better together.</span> Find
-                complementary skills and shared interests.
-              </p>
             </div>
-          </Section>
-          <Section title="Recent activity">
-            <div className="rounded-xl border border-[#e3e8eb] bg-white p-5">
+          </div>
+
+          <div className="rounded-2xl border border-[#e5eaee] bg-white p-5">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-[#142f3d]">Recent activity</h3>
+              <button
+                type="button"
+                onClick={() => go("/developer/notifications")}
+                className="text-xs font-medium text-teal-800 hover:underline cursor-pointer"
+              >
+                See all
+              </button>
+            </div>
+            <div className="divide-y divide-slate-100">
               {[
-                ["check", "Membership request accepted", "HarvestHub · Today"],
-                ["spark", "New recommendations", "3 problems match your interests"],
-                ["users", "Team invitation received", "OpenCampus · Yesterday"],
-                ["bell", "Notification updates", "See all updates"],
-              ].map(([icon, title, detail]) => (
+                ["Membership request accepted", "HarvestHub · Today"],
+                ["New recommendations", "3 problems match your interests"],
+                ["Team invitation received", "OpenCampus · Yesterday"],
+              ].map(([title, detail]) => (
                 <button
                   key={title}
                   type="button"
-                  className="flex w-full gap-3 border-b border-slate-100 py-3 text-left last:border-0 cursor-pointer"
+                  className="flex w-full items-start gap-3 py-3 text-left transition hover:opacity-80 first:pt-1 last:pb-0 cursor-pointer"
                   onClick={() => go("/developer/notifications")}
                 >
-                  <span className="rounded-full bg-teal-50 p-2 text-teal-700">
-                    <Icon name={icon} className="h-4 w-4" />
-                  </span>
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#238b8d]" />
                   <span>
-                    <strong className="block text-sm font-medium">{title}</strong>
-                    <span className="text-xs text-slate-600">{detail}</span>
+                    <strong className="block text-sm font-medium text-[#1d2935]">{title}</strong>
+                    <span className="text-xs text-slate-500">{detail}</span>
                   </span>
                 </button>
               ))}
             </div>
-          </Section>
-        </div>
+          </div>
+        </aside>
       </div>
-    </>
+    </div>
   );
 }
 
