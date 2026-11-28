@@ -1,6 +1,29 @@
-import { problems } from "../lib/data";
+import heroArt from "../assets/hero-art.jpg";
+import collabArt from "../assets/collab-art.jpg";
+import impactArt from "../assets/impact-art.jpg";
 import { navigate } from "../lib/router";
 import { Icon, primary, secondary } from "../lib/ui";
+
+const pillars = [
+  { icon: "bulb", label: "Discover problems" },
+  { icon: "users", label: "Find your people" },
+  { icon: "spark", label: "Build with purpose" },
+];
+
+const gallery = [
+  {
+    src: collabArt,
+    alt: "Editorial illustration of people collaborating across geometric arches and pathways",
+    title: "Collaborate across disciplines",
+    caption: "Connect builders, thinkers, and contributors around shared goals.",
+  },
+  {
+    src: impactArt,
+    alt: "Editorial illustration of organic growth emerging from architectural grids under warm sunlight",
+    title: "Shape lasting impact",
+    caption: "Turn thoughtful ideas into grounded, purposeful real-world solutions.",
+  },
+];
 
 export function Landing() {
   const go = (path: string) => {
@@ -10,7 +33,7 @@ export function Landing() {
 
   return (
     <main className="mx-auto max-w-6xl px-6">
-      <section className="grid items-center gap-12 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
+      <section className="grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.05fr] lg:py-24">
         <div>
           <h1 className="text-5xl font-semibold leading-[1.1] tracking-[-2.5px] lg:text-6xl">
             Real problems.
@@ -31,57 +54,49 @@ export function Landing() {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#e8f1ed] p-8 lg:p-10">
-          <div className="grid gap-4">
-            {[
-              ["bulb", "Discover problems"],
-              ["users", "Find your people"],
-              ["spark", "Build with purpose"],
-            ].map(([icon, label]) => (
+        <div className="overflow-hidden rounded-3xl border border-teal-100 bg-[#e8f1ed] p-4 shadow-sm sm:p-5">
+          <div className="overflow-hidden rounded-2xl bg-white">
+            <img
+              src={heroArt}
+              alt="Artistic illustration symbolizing community collaboration and connected ideas"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
+            {pillars.map(({ icon, label }) => (
               <div
                 key={label}
-                className="flex items-center gap-4 rounded-xl border border-teal-100 bg-white px-5 py-4"
+                className="flex items-center gap-2.5 rounded-xl border border-teal-100 bg-white/95 px-3.5 py-3"
               >
-                <span className="rounded-lg bg-teal-50 p-2.5 text-teal-700">
-                  <Icon name={icon} />
+                <span className="rounded-lg bg-teal-50 p-2 text-teal-700">
+                  <Icon name={icon} className="h-4 w-4" />
                 </span>
-                <span className="font-medium">{label}</span>
+                <span className="text-xs font-medium text-[#1d2935]">{label}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mb-16">
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <h2 className="text-lg font-semibold">Problems worth exploring</h2>
-          <button
-            className="min-h-11 text-sm font-medium text-teal-800 cursor-pointer"
-            onClick={() => go("/login?next=%2Fdeveloper%2Fproblems")}
+      <section className="mb-16 grid gap-6 md:grid-cols-2">
+        {gallery.map((item) => (
+          <figure
+            key={item.title}
+            className="group overflow-hidden rounded-2xl border border-[#e3e8eb] bg-white transition hover:border-teal-300"
           >
-            View all →
-          </button>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {problems.slice(0, 2).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => go(`/login?next=%2Fdeveloper%2Fproblems%2F${item.id}`)}
-              className="group flex items-center gap-4 rounded-xl border border-[#e3e8eb] bg-white p-5 text-left transition hover:border-teal-300 cursor-pointer"
-            >
-              <span
-                className={`rounded-md px-2.5 py-1 text-xs font-medium ${item.color}`}
-              >
-                {item.category}
-              </span>
-              <strong className="min-w-0 flex-1 font-semibold group-hover:text-teal-800">
-                {item.title}
-              </strong>
-              <Icon name="arrow" className="h-4 w-4 text-teal-700" />
-            </button>
-          ))}
-        </div>
+            <div className="overflow-hidden bg-[#e8f1ed]">
+              <img
+                src={item.src}
+                alt={item.alt}
+                className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+            <figcaption className="p-6">
+              <h2 className="text-base font-semibold text-[#1d2935]">{item.title}</h2>
+              <p className="mt-1.5 text-sm leading-6 text-slate-600">{item.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
       </section>
 
       <section className="mb-12 rounded-2xl bg-[#142f3d] px-8 py-12 text-center text-white">
